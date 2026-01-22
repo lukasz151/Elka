@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ela</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --silver-light:#f4d8ff;
+  --silver-dark:#6e5a84;
+  --accent:#e4a5ff;
+  --text:#fff5ff;
+  --glassA: rgba(255,220,255,.12);
+  --glassB: rgba(255,160,255,.25);
+}
+
+/* RESET */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh; display:grid; place-items:center;
+  font-family:'Inter',sans-serif; color:var(--text);
+  background: radial-gradient(circle at center, #1a0b20 0%, #2a0e35 100%);
+  overflow:hidden;
+}
+
+/* TŁO */
+.bg{
+  position:fixed; inset:-10vmax; z-index:-3;
+  background: url("https://xatimg.com/image/IBoCqoaRQrlM.jpg") center/cover no-repeat fixed;
+  filter:blur(0px) brightness(0.6); /* było 1 – teraz tło jest wyraźnie ciemniejsze */
+}
+/* KARTA GŁÓWNA */
+.ribbon{
+  width:min(900px,94vw);
+  border-radius:24px;
+  background:linear-gradient(180deg,rgba(160,100,200,.25),rgba(40,20,60,.3));
+  border:1px solid var(--glassB);
+  backdrop-filter:blur(18px);
+  box-shadow:
+    0 0 45px rgba(230,160,255,.3),
+    inset 0 0 30px rgba(255,255,255,.08);
+  padding:26px;
+  background:url("https://xatimg.com/image/aXe9kaIMjc3d.g")center/cover no-repeat fixed;
+  overflow:hidden;
+}
+
+/* AVATAR */
+.core{
+  position:relative;width:240px;height:240px;margin:10px auto 0;
+  display:grid;place-items:center;
+}
+.core::before{
+  content:"";
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,170,255,.35) 0%,rgba(255,140,255,.12) 40%,rgba(255,140,255,0) 70%);
+  filter:blur(3px);
+}
+.core img{
+  width:160px;height:160px;border-radius:50%;
+  box-shadow:0 0 28px rgba(255,160,255,.6);
+  z-index:1;position:relative;
+}
+
+/* 4D RINGI */
+.core-rings{position:absolute;inset:0;z-index:0}
+.core-rings .ring{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:2px solid rgba(255,170,255,.9);
+  box-shadow:0 0 20px rgba(255,140,255,.4),0 0 38px rgba(180,120,255,.25);
+  animation:ringPulse 7s ease-in-out infinite;
+}
+.core-rings .ring-1{width:170px;height:170px;opacity:.95;}
+.core-rings .ring-2{width:188px;height:188px;opacity:.6;animation-duration:8s;}
+.core-rings .ring-3{width:208px;height:208px;opacity:.4;animation-duration:9.5s;}
+.core-rings .ring-4{width:226px;height:226px;opacity:.25;animation-duration:11s;}
+@keyframes ringPulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1)}
+  50%{transform:translate(-50%,-50%) scale(1.05)}
+}
+
+/* ⭐ NOWA KARTA POD NICKIEM */
+.nick-card{
+  margin:26px auto 0;
+  padding:12px 40px;
+  width:max-content;
+  border-radius:999px;
+  position:relative;
+  overflow:hidden;
+
+  background:linear-gradient(135deg, rgba(255,255,255,0.1), rgba(200,120,255,0.22));
+  border:1px solid rgba(255,210,255,0.8);
+  backdrop-filter:blur(16px);
+
+  box-shadow:
+    0 0 20px rgba(255,170,255,0.7),
+    0 0 45px rgba(140,60,220,0.55);
+
+  animation:nickGlow 4s ease-in-out infinite;
+}
+
+@keyframes nickGlow{
+  0%,100%{
+    box-shadow:
+      0 0 16px rgba(255,170,255,0.55),
+      0 0 34px rgba(120,40,200,0.45);
+  }
+  50%{
+    box-shadow:
+      0 0 26px rgba(255,200,255,0.95),
+      0 0 60px rgba(180,90,255,0.75);
+  }
+}
+
+/* refleks świetlny */
+.nick-card::before{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+  opacity:0;
+  transform:translateX(-60%);
+  animation:nickShine 6s ease-in-out infinite;
+}
+@keyframes nickShine{
+  0%{opacity:0;transform:translateX(-80%);}
+  40%{opacity:.55;transform:translateX(40%);}
+  100%{opacity:0;transform:translateX(120%);}
+}
+
+/* NICK */
+.name{
+  text-align:center;
+  font-size:42px;
+  font-weight:800;
+  letter-spacing:.05em;
+
+  color:#ffffff; /* pełny biały – maksymalna czytelność */
+
+  text-shadow:
+    0 0 6px rgba(255,255,255,0.95),
+    0 0 14px rgba(255,180,255,0.9),
+    0 0 28px rgba(200,120,255,0.75),
+    0 0 45px rgba(160,80,255,0.6);
+}
+
+/* BIO */
+.bio{
+  background:var(--glassA);
+  border:1px solid var(--glassB);
+  border-radius:16px;
+  padding:14px 18px;
+  margin:26px auto 18px;
+  width:78%;
+  text-align:center;
+  box-shadow:inset 0 0 25px rgba(255,180,255,.08);
+}
+
+/* RADIO PLAYER */
+.radio{
+  margin:18px auto 10px;
+  width:420px;max-width:90%;
+}
+.radio-inner{
+  border-radius:22px;
+  padding:14px 16px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:14px;
+  background:linear-gradient(135deg, rgba(255,170,255,.25), rgba(30,10,40,.85));
+  border:1px solid rgba(255,190,255,.35);
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 45px rgba(255,160,255,.3), inset 0 0 25px rgba(255,255,255,.08);
+}
+.radio-cover{
+  width:88px;height:88px;border-radius:50%;display:grid;place-items:center;position:relative;
+}
+.radio-cover::before{
+  content:"";position:absolute;inset:-6px;border-radius:inherit;
+  border:1px solid rgba(255,200,255,.5);
+  box-shadow:0 0 20px rgba(255,140,255,.6);
+}
+.radio-cover img{
+  width:76px;height:76px;border-radius:50%;
+  box-shadow:0 0 18px rgba(0,0,0,.8);
+}
+.radio-btn{
+  position:absolute;right:-6px;bottom:-6px;
+  width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle,#ffe9ff,#e3b7f7);
+  border:none;color:#111;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.radio-meta{display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.radio-title{font-size:14px;font-weight:700;color:#ffdfff;}
+.radio-artist{font-size:12px;opacity:.9;color:#e8c8ff;}
+.radio-bar{margin-top:4px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;font-size:10px;}
+.radio-progress{height:4px;border-radius:999px;background:rgba(255,200,255,.2);overflow:hidden;}
+.radio-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#fff,#ffb6ff,#e1a2ff);box-shadow:0 0 10px rgba(255,200,255,.7);}
+
+/* STOPKA */
+footer{text-align:center;opacity:.75;font-size:13px;margin-top:10px;color:#ffd6ff}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<main class="ribbon">
+
+  <div class="core">
+    <div class="core-rings">
+      <span class="ring ring-1"></span>
+      <span class="ring ring-2"></span>
+      <span class="ring ring-3"></span>
+      <span class="ring ring-4"></span>
+    </div>
+    <img src="https://xatimg.com/image/zARgJo54qQIs.png" alt="avatar">
+  </div>
+
+  <!-- ⭐ NOWA KARTA NA NICK -->
+  <div class="nick-card">
+    <div class="name">★≛͜͡𝜀𝑙𝜅𝛼</div>
+  </div>
+
+  <div class="bio">
+    The power of faith!
+  </div>
+
+  <!-- RADIO -->
+  <section class="radio">
+    <div class="radio-inner">
+      <div class="radio-cover">
+        <img src="https://xatimg.com/image/qzkfDEljihVH.png" alt="cover">
+        <button class="radio-btn" id="radioToggle">▶</button>
+      </div>
+
+      <div class="radio-meta">
+        <div class="radio-title">Choć Cię nie widzę - Kuba Zaborski</div>
+        <div class="radio-artist">audio</div>
+
+        <div class="radio-bar">
+          <div class="radio-time" id="radioTime">0:00</div>
+          <div class="radio-progress">
+            <div class="radio-progress-fill" id="radioProgressFill"></div>
+          </div>
+          <div class="radio-duration" id="radioDuration">0:00</div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="radioAudio" src="https://files.catbox.moe/gkbxa5.mp3"></audio>
+  </section>
+
+</main>
+
+<script>
+const audio = document.getElementById('radioAudio');
+const btn = document.getElementById('radioToggle');
+const time = document.getElementById('radioTime');
+const dur = document.getElementById('radioDuration');
+const bar = document.getElementById('radioProgressFill');
+
+function format(sec){
+  if(!isFinite(sec)) return "0:00";
+  let m = Math.floor(sec/60);
+  let s = Math.floor(sec%60).toString().padStart(2,'0');
+  return m+":"+s;
+}
+
+btn.onclick = () => audio.paused ? audio.play() : audio.pause();
+audio.onplay = () => btn.textContent = "❚❚";
+audio.onpause = () => btn.textContent = "▶";
+audio.onloadedmetadata = () => dur.textContent = format(audio.duration);
+audio.ontimeupdate = () => {
+  time.textContent = format(audio.currentTime);
+  bar.style.width = (audio.currentTime / audio.duration * 100) + "%";
+};
+audio.onended = () => {
+  btn.textContent = "▶";
+  bar.style.width = "0%";
+  time.textContent = "0:00";
+};
+</script>
+</body>
+</html>
